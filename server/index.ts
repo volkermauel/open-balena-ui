@@ -22,6 +22,11 @@ const CLIENT_ENV_KEYS = [
 
 const app = express();
 
+app.use((_req, res, next) => {
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  next();
+});
+
 app.use('/', registryImageRoutes);
 app.use(express.static(CLIENT_DIR, { index: false }));
 app.get(/.*/, (_req, res) => {
